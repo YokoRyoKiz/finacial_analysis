@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融投資の統計科学：カルビー vs 明治ホールディングス 財務分析レポート</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-1: #38bdf8;
+            --accent-2: #818cf8;
+            --calbee-color: #ef4444;
+            --meiji-color: #3b82f6;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background: var(--bg-color);
+            background-image: radial-gradient(circle at top right, rgba(56, 189, 248, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.1), transparent 40%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0) 100%);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--accent-1);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .value-calbee { color: #fca5a5; }
+        .value-meiji { color: #93c5fd; }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .highlight-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--accent-1);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            header { padding: 2.5rem 1rem; }
+            h1 { font-size: 1.8rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            th, td { padding: 0.75rem 0.5rem; font-size: 0.9rem; white-space: nowrap; }
+            .chart-container { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>企業比較：カルビー vs 明治HD</h1>
+        <div class="subtitle">金融投資の統計科学 中間レポート・財務データ分析</div>
+    </header>
+
+    <div class="container">
+        <!-- §1. 業界分析 -->
+        <section>
+            <h2>§1. 業界分析</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>§1.1 業界構造</h3>
+                    <p>国内の食品・菓子業界は、少子高齢化による国内市場の縮小懸念がある一方で、健康志向の高まりや高付加価値商品へのシフトが進んでいます。特にスナック菓子や乳製品・チョコレート市場において、カルビーと明治はそれぞれの領域で圧倒的なシェアを持つトッププレイヤーです。</p>
+                </div>
+                <div class="card">
+                    <h3>§1.2 今後の見通し</h3>
+                    <p>原材料価格の高騰や物流費の上昇といったコスト圧力に対し、各社は価格転嫁や生産効率化で対応しています。今後の成長ドライバーは「海外展開」と「健康志向（ヘルスケア）領域」であり、両社とも海外売上比率の向上を経営課題として掲げています。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- §2. 企業分析 -->
+        <section>
+            <h2>§2. 企業分析</h2>
+            <div class="card">
+                <h3>§2.1 事業内容とポジショニング</h3>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--calbee-color)">カルビー株式会社</h4>
+                        <p>ポテト系スナックで国内シェア7割超を握る絶対王者。シリアル食品（フルグラ）なども展開。強みは国内の強固なサプライチェーンとブランド力。近年は北米・中華圏を中心とした海外事業の拡大に注力している。</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--meiji-color)">明治ホールディングス</h4>
+                        <p>国内最大の乳業・菓子メーカーでありながら、医薬品（ワクチンや抗菌薬）も手掛ける異色のコングロマリット企業。ヨーグルト、チョコレートでのシェアが高く、ヘルスケア・ニュートリション領域に大きな強みを持つ。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §3. 損益分岐点分析 -->
+        <section>
+            <h2>§3. 損益分岐点分析 (2021〜2023年度)</h2>
+            <p>※単位：百万円。Pythonによる一時的計算ツール「financial_analyzer.py」を用いて過去3年分の数値を算出。</p>
+            
+            <div class="formula-box" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <h4 style="margin-top:0; color: var(--accent-1); margin-bottom: 0.5rem;">📊 計算式（日本基準の簡易モデル）</h4>
+                <ul style="margin-bottom:0; color: var(--text-muted); font-size: 0.95rem;">
+                    <li><strong>変動費</strong> ＝ 売上高 − 売上総利益（売上原価相当）</li>
+                    <li><strong>固定費</strong> ＝ 売上総利益 − 営業利益（販管費相当）</li>
+                    <li><strong>限界利益率</strong> ＝ 売上総利益 ÷ 売上高</li>
+                    <li><strong>損益分岐点売上高</strong> ＝ 固定費 ÷ 限界利益率</li>
+                    <li><strong>損益分岐点比率</strong> ＝ （損益分岐点売上高 ÷ 売上高）× 100</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="chart-container">
+                    <canvas id="bepChart"></canvas>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>項目 (2023年度)</th>
+                                <th>カルビー</th>
+                                <th>明治HD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>売上高</td>
+                                <td class="value-calbee">279,315</td>
+                                <td class="value-meiji">1,105,494</td>
+                            </tr>
+                            <tr>
+                                <td>変動費 (売上原価相当)</td>
+                                <td class="value-calbee">189,115</td>
+                                <td class="value-meiji">799,016</td>
+                            </tr>
+                            <tr>
+                                <td>固定費 (販管費相当)</td>
+                                <td class="value-calbee">67,967</td>
+                                <td class="value-meiji">222,156</td>
+                            </tr>
+                            <tr>
+                                <td>損益分岐点売上高</td>
+                                <td class="value-calbee">210,467</td>
+                                <td class="value-meiji">801,336</td>
+                            </tr>
+                            <tr>
+                                <td>損益分岐点比率</td>
+                                <td class="value-calbee">75.3%</td>
+                                <td class="value-meiji">72.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- §4. 2029年度の利益予想 -->
+        <section>
+            <h2>§4. 2029年度の利益予想</h2>
+            <div class="card">
+                <p>過去3年の成長率（CAGR）を用いて、2029年度のEPS（1株当たり利益）と理論株価を予想します。</p>
+
+                <div class="formula-box" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                    <h4 style="margin-top:0; color: var(--accent-1); margin-bottom: 0.5rem;">📈 計算式</h4>
+                    <ul style="margin-bottom:0; color: var(--text-muted); font-size: 0.95rem;">
+                        <li><strong>年平均成長率 (CAGR)</strong> ＝ （2023年度実績 ÷ 2021年度実績）<sup>(1/2)</sup> − 1</li>
+                        <li><strong>2029年度予想EPS</strong> ＝ 2023年度実績EPS × (1 ＋ EPS CAGR)<sup>6</sup></li>
+                        <li><strong>2029年 理論株価</strong> ＝ 2029年度予想EPS × 現在の適用PER</li>
+                    </ul>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="color: var(--calbee-color)">カルビーの予想</h4>
+                        <ul>
+                            <li>売上高CAGR: 2.33%</li>
+                            <li>EPS CAGR: 8.10%</li>
+                            <li>2029年度予想EPS: <b>254.08 円</b></li>
+                            <li>適用PER: 24.06 倍</li>
+                            <li class="highlight-box">2029年 理論株価: <b>6,113 円</b></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--meiji-color)">明治HDの予想</h4>
+                        <ul>
+                            <li>売上高CAGR: 4.46%</li>
+                            <li>EPS CAGR: 4.56%</li>
+                            <li>2029年度予想EPS: <b>323.37 円</b></li>
+                            <li>適用PER: 13.00 倍</li>
+                            <li class="highlight-box">2029年 理論株価: <b>4,203 円</b></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §5. 総合評価 -->
+        <section>
+            <h2>§5. 総合評価</h2>
+            <div class="card">
+                <p>
+                    両社を比較すると、事業規模や利益の絶対額ではコングロマリットである明治ホールディングスが圧倒していますが、収益性や成長期待の面では異なる特徴が見られます。
+                    <br><br>
+                    <b>損益分岐点・財務安定性：</b><br>
+                    損益分岐点比率は両社ともに70%台前半〜半ばと低く抑えられており、強固なブランド力に裏打ちされた高いマージン（限界利益率）を持っています。安定したキャッシュ創出能力があると言えます。
+                    <br><br>
+                    <b>投資指標・将来性：</b><br>
+                    カルビーは国内市場の成熟にも関わらず、コストコントロールや海外事業の伸長によりEPSのCAGRが8%と高く算出されました。市場からの期待値（PER 24倍）も比較的高く、成長株としての側面も持っています。一方で明治HDは、食品事業と医薬品事業の安定感があるものの、PERは13倍程度とバリュー株的な評価に落ち着いています。
+                    <br><br>
+                    <b>結論：</b><br>
+                    2029年に向けた投資対象としては、より高い株価上昇が期待できる<b>カルビー</b>に魅力を感じます。理論株価予想においても、現在の成長ペースが維持されれば、株価は6,000円台への到達が見込まれます。明治HDはディフェンシブな長期安定配当銘柄としての価値が高いと評価できます。
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Chart.js Configuration
+        const ctx = document.getElementById('bepChart').getContext('2d');
+        const bepChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: 'カルビー 実績売上',
+                        data: [266732, 245419, 279315],
+                        backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                    },
+                    {
+                        label: 'カルビー 損益分岐点',
+                        data: [207475, 171983, 210467],
+                        type: 'line',
+                        borderColor: '#fca5a5',
+                        borderWidth: 2,
+                        tension: 0.1
+                    },
+                    {
+                        label: '明治HD 実績売上',
+                        data: [1013092, 1062157, 1105494],
+                        backgroundColor: 'rgba(59, 130, 246, 0.8)',
+                    },
+                    {
+                        label: '明治HD 損益分岐点',
+                        data: [721896, 814389, 801336],
+                        type: 'line',
+                        borderColor: '#93c5fd',
+                        borderWidth: 2,
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#f8fafc' }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
